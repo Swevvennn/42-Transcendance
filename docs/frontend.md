@@ -10,9 +10,9 @@ Ce qu'on a maintenant : une **preview fonctionnelle** de toutes les pages, volon
 
 - Stack : Next.js 16 (App Router) · React 19 · Tailwind v4 · shadcn/ui (variante base-ui) · next-intl · zod · three.js (intro de l'accueil)
 - Gestionnaire de paquets : **bun** (plus pnpm)
-- Langues : **EN / FR** (la 3e langue sera choisie plus tard)
-- Déploiement de la preview : **Vercel** (voir § 9)
-- Le backend est branché (Better Auth, Prisma, Socket.IO) : voir `docs/auth.md` et `docs/online.md`. Ce document décrit surtout la structure du front.
+- Langues : **EN / FR / AR** (arabe avec support RTL complet)
+- Déploiement de la preview : **Vercel** (`https://pongo.mosmond.dev`, voir § 10)
+- Le backend est branché (Better Auth, Prisma, Socket.IO, monitoring Prometheus/Grafana) : voir `docs/auth.md` et `docs/online.md`. Ce document décrit surtout la structure du front.
 
 ## 2. Lancer le projet
 
@@ -34,11 +34,15 @@ Toutes les URLs sont préfixées par la langue : `/en/...` ou `/fr/...`. `/` red
 | `/` | `app/[locale]/page.tsx` | Accueil suisse (bloc logo, Pong « attract » jouable, 3 cartes) + intro animée (§ 9) | ✅ |
 | `/login` | `app/[locale]/login/page.tsx` | Formulaire email + mot de passe (+ code 2FA), bouton « 42 » | ✅ |
 | `/signup` | `app/[locale]/signup/page.tsx` | Username, email, mot de passe, confirmation | ✅ |
-| `/play` | `app/[locale]/play/page.tsx` | Choix du mode (local, IA, en ligne, tournoi) | IA pas encore faite |
+| `/play` | `app/[locale]/play/page.tsx` | Choix du mode (local, en ligne, tournoi, IA) | ✅ |
 | `/play/local` | `app/[locale]/play/local/page.tsx` | Pong 1v1 sur le même clavier | ✅ (client uniquement) |
 | `/play/ai` | `app/[locale]/play/ai/page.tsx` | Pong contre l'IA (`lib/pong/ai.ts`), 3 niveaux | ✅ (client uniquement) |
+| `/play/online` | `app/[locale]/play/online/page.tsx` | Matchmaking en ligne + liste des matchs en cours (spectateur) | ✅ (Socket.IO) |
+| `/play/match/[id]` | `app/[locale]/play/match/[id]/page.tsx` | Match en ligne temps réel / mode spectateur | ✅ (Socket.IO) |
+| `/play/tournament` | `app/[locale]/play/tournament/page.tsx` | Créer / rejoindre un tournoi | ✅ (Socket.IO) |
+| `/play/tournament/[id]` | `app/[locale]/play/tournament/[id]/page.tsx` | Salon et arbre de tournoi | ✅ (Socket.IO) |
 | `/profile` | `app/[locale]/profile/page.tsx` | Son profil : statut, niveau, XP, stats, historique, amis. `/profile/<username>` : profil public | ✅ (BDD) |
-| `/settings` | `app/[locale]/settings/page.tsx` | Activer / désactiver la 2FA | ✅ |
+| `/settings` | `app/[locale]/settings/page.tsx` | Profil, avatar, mot de passe, activer / désactiver la 2FA | ✅ (BDD) |
 | `/leaderboard` | `app/[locale]/leaderboard/page.tsx` | Classement | ✅ (BDD) |
 | `/privacy` | `app/[locale]/privacy/page.tsx` | Politique de confidentialité | ✅ (obligatoire) |
 | `/terms` | `app/[locale]/terms/page.tsx` | Conditions d'utilisation | ✅ (obligatoire) |
@@ -79,7 +83,7 @@ i18n/
   navigation.ts             Link, useRouter, usePathname, redirect… localisés
   request.ts                charge les messages de la langue courante
 messages/
-  en.json, fr.json          toutes les traductions
+  en.json, fr.json, ar.json toutes les traductions (EN, FR, AR RTL)
 lib/
   utils.ts                  cn() (fusion de classes Tailwind)
   theme.ts                  script de thème clair / sombre (localStorage + OS)

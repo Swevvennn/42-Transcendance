@@ -32,16 +32,16 @@
 
 # État du projet (2 novembre 2026)
 
-- Le front a été refait de zéro. C'est une preview simple : toutes les pages existent en **EN / FR** (3e langue à choisir), sous `app/[locale]/`.
-- Fonctionnel : accueil, login / signup (validation client), menu Play, **Pong local 1v1** (canvas, client uniquement), Privacy / Terms dans le footer, 404.
+- Le front a été refait de zéro. Toutes les pages existent en **EN / FR / AR** (avec support RTL complet pour l'arabe), sous `app/[locale]/`.
+- Fonctionnel : accueil, login / signup (validation client et serveur), menu Play, **Pong local 1v1** (canvas, client uniquement), Privacy / Terms dans le footer, 404.
 - **Jeu en ligne + tournoi (12 novembre 2026)** : custom server `server.ts` + Socket.IO, partie serveur à 60 ticks/s, matchmaking, reconnexion (15 s puis forfait), spectateur, tournoi à élimination directe (3 à 8 joueurs). Parties en mémoire. Détails : `docs/online.md`.
 - **Better Auth + Prisma 7** : inscription / connexion email + mot de passe, nom d'utilisateur unique, sessions, déconnexion, jeu en ligne réservé aux connectés. BDD de dev : `bun run db:up`. Détails : `docs/auth.md`.
 - **Comptes complets (12 novembre 2026)** : 2FA TOTP + codes de secours, connexion 42 (OAuth, à activer avec une app intra), matchs sauvegardés en BDD + XP / niveau, profils réels (le sien et `/profile/<username>`), amis avec statut en ligne, classement depuis la BDD. Docker écoute en HTTPS sur **8443** (`HTTPS_PORT`).
 - **14 novembre 2026** : upload d'avatar (stocké en BDD), modification du pseudo / email sur `/settings`, liste des matchs en cours à regarder (spectateur) sur `/play/online`.
-- Ajouté le 6 novembre : thème suisse clair / sombre, logo « Stack » (`components/brand/logos.tsx`), intro 3D manga de l'accueil (three.js, `components/landing/anime3d/`, une fois par session), labo `/templates`, menu mobile. Branche d'intégration `integration/all` (21 novembre) : tout le projet fusionné ; les pages auth / profil / en ligne venant de la branche Auth ne sont pas encore restylées en thème suisse.
-- **24 novembre 2026** : mode contre l'IA (`/play/ai`, `lib/pong/ai.ts`) : vue du jeu 1 fois/s, prédiction des rebonds, temps de réaction, erreurs, 3 niveaux.
-- Pas encore fait : 3e langue, monitoring.
-- Vérifié : `tsc`, `lint` et `build` OK, aucune erreur console Chrome (prod et dev).
+- **Thème & mobile (6–25 novembre 2026)** : thème suisse clair / sombre (mode sombre = palette claire assombrie, jamais inversée), logo « Stack » (`components/brand/logos.tsx`), intro 3D manga de l'accueil (three.js, `components/landing/anime3d/`, une fois par session), labo `/templates`, menu mobile, arabe RTL (`ar.json`), toutes les pages (auth, profil, paramètres, en ligne, tournoi, match, IA) harmonisées en thème suisse et vérifiées à 390 px sans débordement.
+- **24 novembre 2026** : mode contre l'IA (`/play/ai`, `lib/pong/ai.ts`) : vue du jeu 1 fois/s, prédiction des rebonds, temps de réaction, erreurs, 3 niveaux ; monitoring Prometheus + Grafana (`/grafana/`) + cAdvisor + exporters + alertes fusionné dans `main`.
+- Reste optionnel / à finaliser : vérification Edge, personnalisation / succès (bonus au-delà du plafond 19 pts), finalisation des sections équipe du `README.md`.
+- Vérifié : `tsc`, `lint` et `build` OK, zéro erreur console Chrome (prod), rendu Firefox vérifié, match 2 joueurs en ligne + tournoi + 2FA TOTP testés de bout en bout.
 - **Explications détaillées pour l'équipe : `docs/frontend.md`.** Règles de code pour les agents : `AGENTS.md`.
 
 # Modules
