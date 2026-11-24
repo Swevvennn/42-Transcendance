@@ -80,7 +80,7 @@ export function TwoFactorStep({ onDone, onBack }: { onDone: () => void; onBack: 
         </Button>
         <FormAlert error={formError} />
 
-        <div className="flex justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <Button type="button" variant="ghost" size="sm" onClick={onBack}>
             {t("back")}
           </Button>

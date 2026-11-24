@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 
 import { ButtonLink } from "@/components/button-link"
 import { OnlineGate } from "@/components/online/online-gate"
+import { SwissSection } from "@/components/swiss-section"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -99,10 +100,10 @@ function Tournament({
     )
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-xl font-semibold">{info.name}</h2>
-        <Badge variant={info.status === "lobby" ? "default" : "secondary"}>
+        <h2 className="min-w-0 break-words text-xl font-bold tracking-tight">{info.name}</h2>
+        <Badge variant={info.status === "lobby" ? "default" : "outline"}>
           {t(`status.${info.status}`)}
         </Badge>
       </div>
@@ -123,42 +124,44 @@ function Tournament({
       )}
 
       {info.status === "lobby" && (
-        <section className="flex flex-col gap-3">
-          <h3 className="font-semibold">
-            {t("players", { count: info.players.length, max: info.maxPlayers })}
-          </h3>
-          <ul className="flex flex-col gap-1 text-sm">
-            {info.players.map((p) => (
-              <li key={p.id} className="flex items-center gap-2">
-                {p.name}
-                {p.id === info.hostId && <Badge variant="outline">{t("host")}</Badge>}
-                {p.id === player.id && (
-                  <span className="text-muted-foreground">{t("you")}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs text-muted-foreground">
-            {t("lobbyHint", { min: MIN_PLAYERS })}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {joined ? (
-              <Button variant="outline" onClick={() => send("tournament:leave")}>
-                {t("leave")}
-              </Button>
-            ) : (
-              <Button onClick={() => send("tournament:join")}>{t("join")}</Button>
-            )}
-            {isHost && (
-              <Button
-                onClick={() => send("tournament:start")}
-                disabled={info.players.length < MIN_PLAYERS}
-              >
-                {t("start")}
-              </Button>
-            )}
+        <SwissSection
+          title={t("players", { count: info.players.length, max: info.maxPlayers })}
+          description={t("lobbyHint", { min: MIN_PLAYERS })}
+        >
+          <div className="flex flex-col gap-4">
+            <ul className="flex flex-col">
+              {info.players.map((p) => (
+                <li
+                  key={p.id}
+                  className="flex flex-wrap items-center gap-2 border-b border-border py-2 text-sm"
+                >
+                  <span className="min-w-0 truncate font-medium">{p.name}</span>
+                  {p.id === info.hostId && <Badge variant="outline">{t("host")}</Badge>}
+                  {p.id === player.id && (
+                    <span className="text-muted-foreground">{t("you")}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-2">
+              {joined ? (
+                <Button variant="outline" onClick={() => send("tournament:leave")}>
+                  {t("leave")}
+                </Button>
+              ) : (
+                <Button onClick={() => send("tournament:join")}>{t("join")}</Button>
+              )}
+              {isHost && (
+                <Button
+                  onClick={() => send("tournament:start")}
+                  disabled={info.players.length < MIN_PLAYERS}
+                >
+                  {t("start")}
+                </Button>
+              )}
+            </div>
           </div>
-        </section>
+        </SwissSection>
       )}
 
       {error && (
@@ -186,21 +189,20 @@ function Bracket({ info, me }: { info: TournamentInfo; me: string }) {
   }
 
   return (
-    <section className="flex flex-col gap-3">
-      <h3 className="font-semibold">{t("bracket")}</h3>
+    <SwissSection title={t("bracket")}>
       <div className="grid gap-4 overflow-x-auto sm:auto-cols-fr sm:grid-flow-col">
         {info.rounds.map((games, round) => (
-          <div key={round} className="flex flex-col justify-around gap-3">
-            <h4 className="text-xs font-medium text-muted-foreground uppercase">
+          <div key={round} className="flex min-w-0 flex-col justify-around gap-3">
+            <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               {roundName(round)}
-            </h4>
+            </h3>
             {games.map((game, index) => (
               <BracketGame key={index} game={game} me={me} />
             ))}
           </div>
         ))}
       </div>
-    </section>
+    </SwissSection>
   )
 }
 
@@ -209,22 +211,22 @@ function BracketGame({ game, me }: { game: BracketMatch; me: string }) {
   const live = game.matchId && !game.winnerId
 
   return (
-    <div className="flex flex-col border text-sm">
+    <div className="flex flex-col border-2 border-foreground bg-card text-sm">
       {game.players.map((p, slot) => (
         <div
           key={slot}
           className={cn(
-            "flex justify-between gap-2 px-2 py-1",
-            slot === 0 && "border-b",
+            "flex items-center justify-between gap-2 px-2.5 py-1.5",
+            slot === 0 && "border-b border-border",
             p && game.winnerId === p.id && "font-semibold",
             p && game.winnerId && game.winnerId !== p.id && "text-muted-foreground line-through"
           )}
         >
-          <span>
+          <span className="min-w-0 truncate">
             {p ? p.name : game.bye ? t("bye") : t("tbd")}
             {p?.id === me && <span className="text-muted-foreground"> {t("you")}</span>}
           </span>
-          {game.score && <span>{game.score[slot]}</span>}
+          {game.score && <span className="shrink-0 tabular-nums">{game.score[slot]}</span>}
         </div>
       ))}
       {live && game.matchId && (
@@ -232,7 +234,7 @@ function BracketGame({ game, me }: { game: BracketMatch; me: string }) {
           href={`/play/match/${game.matchId}`}
           variant="ghost"
           size="xs"
-          className="justify-start"
+          className="justify-start border-t border-border"
         >
           {t("watch")}
         </ButtonLink>

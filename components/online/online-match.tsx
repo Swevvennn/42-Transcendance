@@ -187,18 +187,26 @@ function MatchView({ socket, matchId }: { socket: GameSocket; matchId: string })
     side === role ? t("you", { name: nameOf(side) }) : nameOf(side)
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">
         {isPlayer ? t("controls", { side: t(role) }) : t("spectating")}
       </p>
-      <div className="flex justify-between text-sm">
-        <span className="flex gap-2">
-          <span>{label("left")}</span>
-          <strong>{score.left}</strong>
+      <div dir="ltr" className="flex items-end justify-between gap-4">
+        <span className="flex min-w-0 flex-col">
+          <span className="truncate text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            {label("left")}
+          </span>
+          <strong className="text-5xl font-black tracking-tighter tabular-nums">
+            {score.left}
+          </strong>
         </span>
-        <span className="flex gap-2">
-          <strong>{score.right}</strong>
-          <span>{label("right")}</span>
+        <span className="flex min-w-0 flex-col items-end">
+          <span className="truncate text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            {label("right")}
+          </span>
+          <strong className="text-5xl font-black tracking-tighter tabular-nums">
+            {score.right}
+          </strong>
         </span>
       </div>
       <div className="relative">
@@ -206,14 +214,14 @@ function MatchView({ socket, matchId }: { socket: GameSocket; matchId: string })
           ref={canvasRef}
           width={WIDTH}
           height={HEIGHT}
-          className="aspect-[8/5] w-full border bg-muted text-foreground"
+          className="aspect-[8/5] w-full border-2 border-foreground bg-card text-foreground"
         />
         {message && (
           <p
             role="status"
             className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm font-medium"
           >
-            <span className="bg-background/80 px-3 py-2">{message}</span>
+            <span className="bg-foreground px-4 py-2 font-semibold text-background">{message}</span>
           </p>
         )}
       </div>

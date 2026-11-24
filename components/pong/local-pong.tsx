@@ -176,7 +176,7 @@ export function LocalPong({ vsAi = false }: { vsAi?: boolean }) {
           >
             {tAi("difficulty")}
           </span>
-          <div role="group" aria-labelledby="ai-level-label" className="flex">
+          <div role="group" aria-labelledby="ai-level-label" className="flex flex-wrap">
             {AI_LEVELS.map((key) => (
               <Button
                 key={key}
@@ -201,17 +201,17 @@ export function LocalPong({ vsAi = false }: { vsAi?: boolean }) {
           )}
         </div>
       )}
-      <div dir="ltr" className="flex items-end justify-between">
-        <span className="flex flex-col">
-          <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+      <div dir="ltr" className="flex items-end justify-between gap-4">
+        <span className="flex min-w-0 flex-col">
+          <span className="truncate text-xs font-semibold tracking-widest text-muted-foreground uppercase">
             {label("left")}
           </span>
           <strong className="text-5xl font-black tracking-tighter tabular-nums">
             {score.left}
           </strong>
         </span>
-        <span className="flex flex-col items-end">
-          <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+        <span className="flex min-w-0 flex-col items-end">
+          <span className="truncate text-xs font-semibold tracking-widest text-muted-foreground uppercase">
             {label("right")}
           </span>
           <strong className="text-5xl font-black tracking-tighter tabular-nums">
