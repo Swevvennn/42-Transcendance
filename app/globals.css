@@ -168,12 +168,12 @@
 /*
  * Arabic (RTL). Unlayered, so these beat Tailwind's utilities.
  * Letter-spacing breaks the joins between Arabic letters; latin brand elements
- * marked dir="ltr" keep theirs. Emails and passwords are typed left to right.
+ * marked dir="ltr" keep theirs. Emails, passwords and 2FA codes are typed left to right.
  */
 [dir="rtl"] :not([dir="ltr"], [dir="ltr"] *) {
   letter-spacing: 0;
 }
-[dir="rtl"] :is(input[type="email"], input[type="password"]) {
+[dir="rtl"] :is(input[type="email"], input[type="password"], input[autocomplete="one-time-code"]) {
   direction: ltr;
   text-align: right;
 }

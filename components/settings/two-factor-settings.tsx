@@ -102,7 +102,7 @@ export function TwoFactorSettings({ enabled }: { enabled: boolean }) {
               <QRCodeSVG value={setup.totpURI} size={176} title={t("qrLabel")} />
             </div>
             <p className="text-xs text-muted-foreground">
-              {t("secret")} <code className="break-all text-foreground">{secretOf(setup.totpURI)}</code>
+              {t("secret")} <code dir="ltr" className="break-all text-foreground">{secretOf(setup.totpURI)}</code>
             </p>
 
             <div className="flex flex-col gap-1">
@@ -110,7 +110,9 @@ export function TwoFactorSettings({ enabled }: { enabled: boolean }) {
               <p className="text-xs text-muted-foreground">{t("backupHint")}</p>
               <ul className="grid grid-cols-2 gap-1 font-mono text-xs sm:grid-cols-5">
                 {setup.backupCodes.map((code) => (
-                  <li key={code}>{code}</li>
+                  <li key={code}>
+                    <code dir="ltr">{code}</code>
+                  </li>
                 ))}
               </ul>
             </div>

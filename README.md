@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by mosmond, aandreo, fbenech, lbardet-, TODO (Anis login).*
+*This project has been created as part of the 42 curriculum by mosmond, aandreo, fbenech, lbardet-, abensaid.*
 
 # Pongo
 
@@ -51,15 +51,18 @@ bun run start
 
 | Login | Role(s) | Responsibilities |
 | --- | --- | --- |
-| mosmond | TODO (PO / PM / Tech Lead / Dev) | Front-end: Swiss design system, light/dark theme, 3D manga intro, i18n (EN/FR/AR RTL), SSR, mobile responsiveness, browser compatibility |
-| aandreo | Developer | Auth & users: Better Auth, OAuth 42, 2FA TOTP, password change, security validation |
-| fbenech | Developer | Online engine & accounts: Socket.IO game server, matchmaking, reconnection, spectator mode, tournaments, profiles, avatars, friends |
-| lbardet- | Developer | Around the game: AI opponent (`lib/pong/ai.ts`, `/play/ai`), game rules |
-| TODO (Anis) | Developer | DevOps: Docker Compose, nginx HTTPS, Prisma setup, CI, Prometheus + Grafana + cAdvisor monitoring |
+| mosmond | TODO (PO / PM / Tech Lead / Dev) | Front-end: Swiss design system, light/dark theme, 3D manga intro, i18n (EN/FR/AR) + RTL, SSR, mobile responsiveness |
+| aandreo | Developer *(TODO: add PO / PM / Tech Lead if applicable)* | Auth & users: Better Auth, OAuth 42, 2FA TOTP, password change, security validation |
+| fbenech | Developer *(TODO: add PO / PM / Tech Lead if applicable)* | Online engine & accounts: Socket.IO game server, matchmaking, reconnection, spectator mode, tournaments, profiles, avatars, friends |
+| lbardet- | Developer *(TODO: add PO / PM / Tech Lead if applicable)* | Around the game: AI opponent (`lib/pong/ai.ts`, `/play/ai`), game rules |
+| abensaid | Developer *(TODO: add PO / PM / Tech Lead if applicable)* | DevOps: Docker Compose, nginx HTTPS, Prisma setup, CI, Prometheus + Grafana + cAdvisor monitoring |
 
 ## Project management
 
-TODO: how tasks were split and tracked, communication tools, meeting rhythm.
+- **Communication & meetings:** Discord was used for all day-to-day team discussions, coordination, task handoffs, and debugging, supplemented by informal weekly in-person check-ins at 42 Le Havre.
+- **Workflow & version control:** All development ran through **GitHub** (`main` plus domain feature branches such as `feat/style-templates`, `Auth-branch`, `feature/online-auth-profiles`, and `devops/infra-base`), merged through pull requests and integration branches.
+- **Task split:** Responsibilities were divided by technical domain (front-end, auth & users, online game engine, AI opponent, DevOps & monitoring) to let everyone work in parallel with minimal conflicts.
+- **CI checks:** Every push and pull request targeting `main` runs the GitHub Actions pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): `bun install --frozen-lockfile`, ESLint, `next typegen`, `tsc --noEmit`, and a production `next build`.
 
 ## Technical stack
 
@@ -167,48 +170,71 @@ erDiagram
 | 2FA (TOTP + backup codes), OAuth 2.0 (42), change password on settings | Done | aandreo, fbenech |
 | Online games (60 ticks/s server-authoritative, reconnection, spectators), tournaments, saved results + XP | Done | fbenech |
 | AI opponent (3 difficulty levels, 1 look/s, bounce prediction, human-like errors) | Done | lbardet- |
-| Docker Compose + nginx HTTPS + CI + Prometheus / Grafana / cAdvisor monitoring | Done | Anis |
+| Docker Compose + nginx HTTPS + CI + Prometheus / Grafana / cAdvisor monitoring | Done | abensaid |
 
 ## Modules
 
-Target: **19 points** needed for 125% (14 mandatory + 5 bonus cap). **20 points implemented** (21 with Edge tested).
+Target: **19 points** for 125% (14 mandatory + 5 bonus cap). **21 points implemented** (**6 Major × 2 pts + 9 Minor × 1 pt** — all complete and verified, leaving a 2-point safety margin).
 
-| Module | Type | Points | Owner | Status |
-| --- | --- | --- | --- | --- |
-| Framework front + back (Next.js) | Major | 2 | All | Done |
-| ORM (Prisma) | Minor | 1 | DevOps | Done |
-| Monitoring (Prometheus + Grafana) | Major | 2 | DevOps | Done |
-| Standard user management | Major | 2 | Auth & users | Done (profile edit, avatar upload, friends, online status) |
-| Remote authentication (OAuth 2.0, 42) | Minor | 1 | Auth & users | Done (enabled via `FT_CLIENT_ID` / `FT_CLIENT_SECRET`) |
-| Two-factor authentication (TOTP) | Minor | 1 | Auth & users | Done |
-| Web-based game (Pong 2D) | Major | 2 | Game engine | Done |
-| Remote players (+ reconnection) | Major | 2 | Game engine | Done |
-| Spectator mode | Minor | 1 | Game engine | Done |
-| AI opponent | Major | 2 | Around the game | Done (3 difficulty levels) |
-| Game statistics and match history | Minor | 1 | Around the game | Done |
-| Tournament system | Minor | 1 | Around the game | Done |
-| Multiple languages (3: EN, FR, AR RTL) | Minor | 1 | Front | Done |
-| Server-Side Rendering | Minor | 1 | Front | Done (App Router SSR + SSG per locale) |
-| Additional browsers (Firefox + Edge) | Minor | 1 | Front | Firefox verified; Edge to confirm |
-| Game customization | Minor | 1 | Around the game | Optional buffer (above 19-pt cap) |
-| Gamification (XP/levels + achievements) | Minor | 1 | Around the game | XP/levels done; achievements optional buffer |
-| **Total implemented** | | **20** (+1 Edge) | | |
+| Category | Module | Type | Points | Owner(s) | Status |
+| --- | --- | --- | --- | --- | --- |
+| Web | Framework for both frontend and backend (Next.js) | Major | 2 | All | Done |
+| Web | ORM for the database (Prisma) | Minor | 1 | abensaid, fbenech | Done |
+| DevOps | Monitoring system (Prometheus + Grafana) | Major | 2 | abensaid | Done |
+| User Management | Standard user management & authentication | Major | 2 | aandreo, fbenech | Done |
+| User Management | Remote authentication (OAuth 2.0, 42) | Minor | 1 | aandreo, fbenech | Done |
+| User Management | Two-Factor Authentication (TOTP) | Minor | 1 | aandreo, fbenech | Done |
+| Gaming & UX | Web-based game (Pong 2D) | Major | 2 | mosmond, fbenech | Done |
+| Gaming & UX | Remote players (+ reconnection) | Major | 2 | fbenech | Done |
+| Gaming & UX | Spectator mode | Minor | 1 | fbenech | Done |
+| AI | AI opponent | Major | 2 | lbardet- | Done |
+| Gaming & UX | Game statistics, match history & leaderboard | Minor | 1 | fbenech, mosmond | Done |
+| Gaming & UX | Tournament system | Minor | 1 | fbenech | Done |
+| Accessibility & i18n | Multiple languages (EN, FR, AR) | Minor | 1 | mosmond | Done |
+| Accessibility & i18n | Right-to-Left (RTL) language support | Minor | 1 | mosmond | Done |
+| Accessibility & i18n | Server-Side Rendering (SSR) | Minor | 1 | mosmond | Done |
+| **Total** | **6 Major + 9 Minor** | | **21** | | |
+
+### Module justifications & implementation notes
+
+- **Framework (Next.js 16 + React 19, Major — 2 pts):** Full-stack App Router handles UI pages, Server Actions (`lib/actions/`), and Route Handlers (`app/api/`), paired with Tailwind CSS v4 + shadcn/ui and shared `zod` validation (`lib/validation/`).
+- **ORM (Prisma 7, Minor — 1 pt):** Typed schema and migrations in `prisma/schema.prisma` over PostgreSQL 15 via `@prisma/adapter-pg` (`lib/prisma.ts`).
+- **Monitoring (Prometheus + Grafana, Major — 2 pts):** `prometheus/prometheus.yml` scrapes the app (`/metrics` via `prom-client`, blocked externally by nginx), Postgres exporter, Node exporter, and cAdvisor; alert rules live in `prometheus/alerts.yml` and provisioned dashboards in `grafana/` (served at `/grafana/`).
+- **Standard user management (Major — 2 pts):** Better Auth (`lib/auth.ts`) with scrypt password hashing, unique usernames, editable profiles, DB-backed avatar uploads (`/api/avatar/[id]`), friend requests, and live online/in-game presence (`lib/presence.ts`).
+- **OAuth 2.0 — 42 (Minor — 1 pt):** Generic OAuth 42 provider configured in `lib/oauth42.ts` / `lib/auth.ts` (enabled via `FT_CLIENT_ID` and `FT_CLIENT_SECRET`), with implicit account linking disabled.
+- **Two-Factor Authentication (Minor — 1 pt):** TOTP setup with QR code, manual secret, 10 backup codes, and login verification step (`components/settings/two-factor-settings.tsx`, `components/auth/two-factor-step.tsx`).
+- **Web-based game — Pong 2D (Major — 2 pts):** Shared fixed-substep 2D Pong physics and canvas renderer (`lib/pong/engine.ts`) powering local 1v1 (`/play/local`), AI (`/play/ai`), and online matches.
+- **Remote players (Major — 2 pts):** Custom Node/Bun server (`server.ts`, `server/game-server.ts`, `server/match.ts`) running authoritative 60 ticks/s physics over Socket.IO with matchmaking, client interpolation, 15 s disconnect pause/reconnection, and forfeit handling.
+- **Spectator mode (Minor — 1 pt):** Live match list on `/play/online` (`components/online/live-matches.tsx`) lets any signed-in player join active matches as a read-only spectator.
+- **AI opponent (Major — 2 pts):** Human-like AI (`lib/pong/ai.ts`, `/play/ai`) with 3 difficulty levels, 1 Hz game-state perception, wall-bounce trajectory prediction, reaction delay, and deliberate aiming errors.
+- **Game statistics, match history & leaderboard (Minor — 1 pt):** Persisted match records (`server/results.ts`), XP/level progression (`lib/xp.ts`), per-player win/loss/win-rate stats and match history (`components/profile/profile-view.tsx`), and live DB leaderboard (`/leaderboard`).
+- **Tournament system (Minor — 1 pt):** Single-elimination brackets for 3–8 players (`server/tournament.ts`, `/play/tournament`) with lobby creation, live bracket updates, automatic match creation, and spectator links.
+- **Multiple languages (Minor — 1 pt):** `next-intl` routing (`i18n/routing.ts`, `proxy.ts`) with a persistent language switcher (`components/locale-switcher.tsx`) and full parity across 465 keys in English (`messages/en.json`), French (`messages/fr.json`), and Arabic (`messages/ar.json`), including validation errors, Privacy Policy, and Terms of Service.
+- **Right-to-Left (RTL) language support (Minor — 1 pt):** Automatic `<html lang="ar" dir="rtl">` via `localeDirection()` (`app/[locale]/layout.tsx`), logical CSS utilities (`ms-`, `me-`, `ps-`, `pe-`, `text-start`, `text-end`, `end-`), flipped directional icons (`rtl:rotate-180`), Cairo Arabic webfont with zeroed letter-spacing in `app/globals.css`, and explicit `dir="ltr"` isolation for the Pong court, scoreboards, brand logo, 3D intro, TOTP secrets, backup codes, and credential/OTP inputs.
+- **Server-Side Rendering (Minor — 1 pt):** Next.js App Router pre-renders static localized routes per locale (`generateStaticParams`) and server-renders dynamic authenticated pages (`/profile`, `/profile/[username]`, `/settings`, `/leaderboard`) directly from PostgreSQL on each request.
 
 ## Individual contributions
 
-- **mosmond** — Front-end architecture and design: Next.js 16 App Router structure, next-intl (EN/FR/AR with full RTL support and localized routing via `proxy.ts`), shadcn/ui components, all pages, shared zod validation schemas, local canvas Pong, Privacy/ToS pages; Swiss visual identity with dimmed light/dark theme, mobile navigation, and the "Stack" logo; the animated 3D manga intro of the home page (three.js) and the `/templates` style lab; full front-end integration and mobile/RTL pass across auth, profile, settings, online match, tournament, and AI pages.
+- **mosmond** — Front-end architecture and design: Next.js 16 App Router structure, next-intl (EN/FR/AR with full RTL support and localized routing via `proxy.ts`), shadcn/ui components, all pages, shared zod validation schemas, local canvas Pong, Privacy/ToS pages; Swiss visual identity with dimmed light/dark theme, mobile navigation, and the "Stack" logo; the animated 3D manga intro of the home page (three.js) and the `/templates` style lab; full front-end integration and mobile/RTL pass across auth, profile, settings, online match, tournament, and AI pages. **Difficulties:** Designing a dimmed dark mode without inverting colors (keeping black-on-cream contrast and dimming the 3D intro canvas consistently without a white flash on load), and merging all teammates' branches (`Auth-branch`, `feature/online-auth-profiles`, `devops/infra-base`) onto the Swiss front-end without visual, responsive, RTL, or lockfile regressions.
 - **aandreo** — Auth & users. Added the change-password form on the settings page, with a zod schema shared by the form and the server (`lib/validation/auth.ts`, re-validated in `lib/auth.ts`). Registered the 42 intra application and set up OAuth login. Made the development database port configurable (`DB_PORT`). Tested the whole module: sign up, log in, sessions, 2FA, login with 42, profile edit, avatar upload, friends and online status, in development, in production and in the Docker + nginx HTTPS setup, including error cases (email already used, wrong 2FA code, invalid inputs, expired session). Difficulties: Better Auth accepts requests sent directly to its API, so the browser checks alone were not enough; every route that takes user input is now re-validated on the server with the same schema as the form. The default database port was already used on my machine, which is why the port became configurable.
-- **fbenech** — TODO (online game server, Socket.IO protocol, matchmaking, tournaments, spectator mode, Better Auth / Prisma integration, profiles, avatars, friends).
-- **lbardet-** — TODO (AI opponent with 1 Hz perception, bounce prediction, reaction delay, human-like errors, and 3 difficulty levels).
-- **Anis (TODO login)** — TODO (Docker Compose, multi-stage Dockerfile, nginx HTTPS reverse proxy, CI workflow, Prometheus + Grafana + cAdvisor + exporters monitoring stack).
+- **fbenech** — TODO (online game server, Socket.IO protocol, matchmaking, tournaments, spectator mode, Better Auth / Prisma integration, profiles, avatars, friends + difficulties faced).
+- **lbardet-** — TODO (AI opponent with 1 Hz perception, bounce prediction, reaction delay, human-like errors, and 3 difficulty levels + difficulties faced).
+- **abensaid** — TODO (Docker Compose, multi-stage Dockerfile, nginx HTTPS reverse proxy, CI workflow, Prometheus + Grafana + cAdvisor + exporters monitoring stack + difficulties faced).
 
 ## Resources
 
 - [Next.js documentation](https://nextjs.org/docs) (the version-matched docs ship in `node_modules/next/dist/docs/`)
 - [next-intl documentation](https://next-intl.dev/docs)
-- [shadcn/ui](https://ui.shadcn.com) · [Base UI](https://base-ui.com)
-- [zod](https://zod.dev)
+- [shadcn/ui](https://ui.shadcn.com) · [Base UI](https://base-ui.com) · [Tailwind CSS](https://tailwindcss.com/docs)
+- [zod](https://zod.dev) · [Three.js](https://threejs.org/docs/)
+- [Better Auth](https://www.better-auth.com/docs) · [Prisma](https://www.prisma.io/docs) · [Socket.IO](https://socket.io/docs/v4/)
+- [Docker Compose](https://docs.docker.com/compose/) · [Prometheus](https://prometheus.io/docs/) · [Grafana](https://grafana.com/docs/)
 
 ### Use of AI
 
-Claude (Claude Code) was used to scaffold the front-end preview: page structure, i18n setup, form validation and the local Pong. It also built the animated 3D intro of the home page from mosmond's art direction (iterated on feedback: shading, smash angle, camera, facial expressions, dark mode), and wrote the project documentation (`docs/frontend.md`, `AGENTS.md`, `CLAUDE.md`). All generated code was type-checked, linted and built; the preview pages were tested in Chrome, and the intro geometry was checked with scripts. Team members review it before building on it. **aandreo**: Claude Code was used to explain the existing authentication code, to write the change-password feature and to run the tests of the Auth & users module (API calls and an automated Chromium session); I reviewed the changes and checked the login flows by hand, including login with 42. TODO: the other members add how they used AI.
+- **mosmond**:
+  - **Claude Code** was used under mosmond's direction to rebuild the front-end foundation (Next.js App Router pages, `next-intl` EN/FR/AR setup including drafting `messages/ar.json` and initial RTL rules, shadcn/ui components, shared `zod` validation schemas, local canvas Pong), build and iterate on the Swiss design system, dimmed dark mode, "Stack" logo, `/templates` style lab, mobile navigation, and cel-shaded Three.js manga intro (from mosmond's art direction on shading, smash angle, camera, facial expressions, and dark mode), write project documentation (`docs/frontend.md`, `docs/git-workflow.md`, `AGENTS.md`, `CLAUDE.md`), review teammates' branches, and merge `Auth-branch` while restoring the Swiss UI across profile, settings, online, tournament, and match pages.
+  - **Antigravity (Gemini)** was used to merge `devops/infra-base` (`bun.lock` reconciliation), finish the 390 px mobile and Swiss theme polish across online match, tournament, AI, and 2FA views, run end-to-end verification (headless Chromium CDP screenshots across desktop/mobile/light/dark/AR, Firefox rendering, 2-player online match, tournament, TOTP 2FA, Docker Compose + HTTPS + Prometheus/Grafana checks), audit and patch remaining RTL issues (`Alert`, `NativeSelect`, 2FA secret/backup codes/OTP inputs), and update `README.md` and project docs.
+  - **Review & verification:** mosmond directed all architecture, design, palette, and integration decisions; all AI-assisted changes were reviewed, type-checked (`tsc`), linted (`eslint`), built (`next build`), verified in Chrome/Chromium and Firefox, and checked with numeric geometry scripts for the 3D intro.
+- **aandreo**: Claude Code was used to explain the existing authentication code, to write the change-password feature and to run the tests of the Auth & users module (API calls and an automated Chromium session); I reviewed the changes and checked the login flows by hand, including login with 42.
+- **TODO (`fbenech`, `lbardet-`, `abensaid`):** add how AI was used (or note if none was used).
