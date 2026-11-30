@@ -72,8 +72,10 @@ async function main() {
   //     - accountId = l'id du user pour ce type de compte
   //     - password = le hash scrypt, fait avec la MEME fonction que Better Auth
   //       (better-auth/crypto), donc le login sait le verifier.
-  const password = await hashPassword(SEED_PASSWORD);
+  //     Un hash par compte : hashPassword tire un sel aleatoire a chaque appel,
+  //     donc meme mot de passe -> hash differents (comme de vrais comptes).
   for (const user of [alice, bob, charlie]) {
+    const password = await hashPassword(SEED_PASSWORD);
     await prisma.account.upsert({
       where: { id: `seed-account-${user.username}` },
       update: { password },
