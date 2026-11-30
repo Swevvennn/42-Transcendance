@@ -35,6 +35,7 @@ A front-end preview is deployed on **Vercel**: <https://pongo.mosmond.dev> *(sta
    | `BETTER_AUTH_SECRET` | yes | A random secret: `openssl rand -base64 32` |
    | `GRAFANA_ADMIN_USER`, `GRAFANA_ADMIN_PASSWORD` | yes | Login of the Grafana dashboards |
    | `HTTPS_PORT`, `HTTP_PORT` | no | Defaults `8443` and `8080` (the rootless Docker of the 42 computers cannot open ports below 1024) |
+   | `DOCKER_SOCK` | rootless Docker only | `/run/user/<uid>/docker.sock` (`<uid>` = output of `id -u`), so cAdvisor finds the containers. Not needed with a classic Docker |
    | `FT_CLIENT_ID`, `FT_CLIENT_SECRET` | no | Keys of the 42 intra application, for "Continue with 42". Redirect URI: `https://localhost:8443/api/auth/callback/42` |
    | `SEED_PASSWORD` | no | Password of the test accounts created by the seed (8+ characters, a letter and a digit) |
 

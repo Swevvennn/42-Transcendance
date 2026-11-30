@@ -134,7 +134,9 @@ services:
       - --docker_only=true
       - --enable_metrics=cpu,memory,network
       - --housekeeping_interval=15s
-      - --docker=unix:///rootfs/run/docker.sock
+      # Docker rootless (postes 42) : le socket n'est pas /run/docker.sock mais
+      # /run/user/<uid>/docker.sock -> mettre DOCKER_SOCK dans le .env
+      - --docker=unix:///rootfs${DOCKER_SOCK:-/run/docker.sock}
       - --containerd=/rootfs/run/containerd/containerd.sock
 
   # Grafana : le site qui dessine les courbes a partir de Prometheus.
